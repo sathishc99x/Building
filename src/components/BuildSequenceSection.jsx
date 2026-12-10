@@ -171,9 +171,7 @@ export default function BuildSequenceSection() {
           </div>
         )}
 
-        <div className="hud-mobile-spacer" aria-hidden="true" />
-
-        {/* Right Floating Stage Details Card */}
+        {/* Right Floating Stage Details Card (Pinned Top-Left Compact Header on Mobile) */}
         <aside className="hud-stage-card" aria-live="polite">
           <div className="hud-stage-top">
             <span>STAGE {activeStage.code} OF 05</span>
@@ -217,7 +215,8 @@ export default function BuildSequenceSection() {
               <div className="hud-footer-val">{activeStage.footerRightValue}</div>
             </div>
           </div>
-                      <div className="hud-top-row2">
+
+          <div className="hud-top-row2">
             <span className="hud-top-hint">
               Drag 3D site to orbit 360° · Scroll for 360° build sequence
             </span>
@@ -236,6 +235,8 @@ export default function BuildSequenceSection() {
             )}
           </div>
         </aside>
+
+        <div className="hud-mobile-spacer" aria-hidden="true" />
 
         {/* Bottom-left Interactive Control Dock */}
         <div className="hud-bottom-dock">
