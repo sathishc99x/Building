@@ -1,15 +1,17 @@
-﻿/* Intro Preloader Splash */
+﻿/* Intro Preloader Splash - Responsive Across All Screens */
 .site-preloader {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100dvh;
+  min-height: 100vh;
   z-index: 120;
   background: radial-gradient(circle at 50% 45%, #052c57 0%, var(--charcoal) 72%);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   transition: opacity 0.38s var(--ease-expo), transform 0.42s var(--ease-expo);
   will-change: opacity, transform;
 }
@@ -22,13 +24,13 @@
 
 .preloader-inner {
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.7rem;
+  gap: clamp(0.5rem, 1.5vh, 0.75rem);
   padding: 1.5rem 1.25rem;
   box-sizing: border-box;
 }
@@ -42,8 +44,8 @@
 }
 
 .preloader-logo-img {
-  width: min(220px, 60vw);
-  max-height: 112px;
+  width: clamp(160px, 48vw, 225px);
+  max-height: 115px;
   height: auto;
   display: block;
   object-fit: contain;
@@ -56,8 +58,8 @@
 
 .preloader-title {
   margin-top: 0.15rem;
-  font-size: clamp(1.35rem, 5.2vw, 2.2rem);
-  line-height: 1.12;
+  font-size: clamp(1.3rem, 4.8vw, 2.25rem);
+  line-height: 1.15;
   letter-spacing: 0.06em;
   color: var(--white);
 }
@@ -68,9 +70,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  font-size: clamp(0.64rem, 2.5vw, 0.74rem);
+  font-size: clamp(0.62rem, 2.2vw, 0.75rem);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: clamp(0.12em, 0.4vw, 0.22em);
   text-transform: uppercase;
   color: var(--brass);
 }
@@ -82,7 +84,7 @@
 .preloader-progress-wrap {
   margin-top: 0.5rem;
   width: 100%;
-  max-width: 280px;
+  max-width: min(300px, 82vw);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,37 +110,28 @@
 
 .preloader-pct {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: clamp(0.88rem, 2.6vw, 1rem);
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.9);
-  min-width: 2.8rem;
+  color: rgba(255, 255, 255, 0.92);
+  min-width: 2.9rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 640px) {
+/* Landscape mobile screens */
+@media (max-height: 480px) {
   .preloader-inner {
-    padding: 1.25rem 1rem;
-    gap: 0.6rem;
+    gap: 0.35rem;
+    padding: 0.75rem 1rem;
   }
 
   .preloader-logo-img {
-    width: min(195px, 58vw);
-    max-height: 96px;
-    padding: 8px 12px;
+    width: 135px;
+    max-height: 68px;
+    padding: 6px 10px;
   }
 
-  .preloader-sub {
-    letter-spacing: 0.14em;
-    flex-direction: row;
-  }
-
-  .preloader-progress-wrap {
-    max-width: 260px;
-    gap: 0.65rem;
-  }
-
-  .preloader-pct {
-    font-size: 0.9rem;
+  .preloader-title {
+    font-size: 1.2rem;
   }
 }

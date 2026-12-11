@@ -14,20 +14,20 @@ export default function Preloader() {
     let exitTimer = 0;
     let doneTimer = 0;
 
-    // 50ms x 100 steps = 5000ms (5 seconds)
+    // 30ms x 100 steps = 3000ms (3 seconds), always runs 0 -> 100 on all screens
     const intervalId = window.setInterval(() => {
       current += 1;
       setPercent(current);
 
       if (current >= 100) {
         window.clearInterval(intervalId);
-        exitTimer = window.setTimeout(() => setPhase('exiting'), 150);
+        exitTimer = window.setTimeout(() => setPhase('exiting'), 120);
         doneTimer = window.setTimeout(() => {
           document.body.style.overflow = prevOverflow;
           setPhase('done');
-        }, 550);
+        }, 500);
       }
-    }, 50);
+    }, 30);
 
     return () => {
       window.clearInterval(intervalId);
