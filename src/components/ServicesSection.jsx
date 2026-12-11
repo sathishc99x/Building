@@ -42,7 +42,10 @@ export default function ServicesSection() {
         {/* Desktop (>=1280px) horizontal accordion & Tablet (900px-1279px) 2x2 grid */}
         <div className="services-deck">
           {SERVICES.map((service, idx) => (
-            <article key={service.id} className={`service-card ratio-${idx} service-reveal reveal-batch-item`}>
+            <article
+              key={service.id}
+              className={`service-card ratio-${idx} service-reveal reveal-batch-item`}
+            >
               <img src={IMAGE_MAP[service.imageKey]} alt={service.title} className="photo-grade" />
               <div className="service-card-scrim" />
               <div className="service-card-body">
@@ -60,7 +63,7 @@ export default function ServicesSection() {
           ))}
         </div>
 
-        {/* Tablet (<900px) & Mobile vertical click accordion */}
+        {/* Mobile (<900px) vertical click accordion */}
         <div className="services-mobile-accordion">
           {SERVICES.map((service, idx) => {
             const isOpen = openIndex === idx;
@@ -76,7 +79,7 @@ export default function ServicesSection() {
                   <div className="service-acc-left">
                     <span className="label-editorial">{numPart}</span>
                     <span className="font-display service-acc-title">{service.title}</span>
-                    <span className="service-acc-count">{countPart}</span>
+                    {countPart && <span className="service-acc-count">{countPart}</span>}
                   </div>
                   <ChevronDown
                     size={18}
