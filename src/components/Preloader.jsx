@@ -4,7 +4,7 @@ import brandLogo from '../assets/sapthashree-logo.png';
 
 export default function Preloader() {
   const [phase, setPhase] = useState('loading'); // 'loading' | 'exiting' | 'done'
-  const [percent, setPercent] = useState(0);
+  const [percent, setPercent] = useState(1);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -14,21 +14,22 @@ export default function Preloader() {
     }
 
     const start = performance.now();
-    const duration = 550;
+    const duration = 1600; // Smooth 1% to 100% count
     let rafId = 0;
 
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setPercent(Math.round(eased * 100));
+      const nextPct = Math.max(1, Math.min(100, Math.round(1 + eased * 99)));
+      setPercent(nextPct);
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       }
     };
 
     rafId = requestAnimationFrame(tick);
-    const t1 = setTimeout(() => setPhase('exiting'), 600);
-    const t2 = setTimeout(() => setPhase('done'), 960);
+    const t1 = setTimeout(() => setPhase('exiting'), duration + 120);
+    const t2 = setTimeout(() => setPhase('done'), duration + 550);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -50,6 +51,8 @@ export default function Preloader() {
             src={brandLogo}
             alt="Sapthashree Construction"
             className="preloader-logo-img"
+            loading="eager"
+            decoding="sync"
           />
         </div>
 
@@ -58,7 +61,10 @@ export default function Preloader() {
 
         <div className="preloader-progress-wrap">
           <div className="preloader-bar-track">
-            <div className="preloader-bar-fill" />
+            <div
+              className="preloader-bar-fill"
+              style={{ transform: `scaleX(${percent / 100})` }}
+            />
           </div>
           <span className="preloader-pct">{String(percent).padStart(2, '0')}%</span>
         </div>
