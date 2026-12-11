@@ -93,6 +93,9 @@ export default function ProjectsSection({ activeFilter, onChangeFilter }) {
     return PROJECTS.filter((p) => p.filterGroup === activeFilter);
   }, [activeFilter]);
 
+  cardRefs.current.length = filteredProjects.length;
+  parallaxRefs.current.length = filteredProjects.length;
+
   const usePinnedDesktop = isDesktop && !prefersReducedMotion;
 
   useEffect(() => {
@@ -124,7 +127,6 @@ export default function ProjectsSection({ activeFilter, onChangeFilter }) {
     const filterChanged = prevFilterRef.current !== activeFilter;
     prevFilterRef.current = activeFilter;
 
-    // Read BEFORE measure() shrinks outerRef height so deep scrolls (image 5+) are detected
     const preRect = outerRef.current ? outerRef.current.getBoundingClientRect() : null;
     const shouldSnapToSectionTop = Boolean(
       filterChanged && preRect && preRect.top < -2 && preRect.bottom > 0
@@ -228,7 +230,6 @@ export default function ProjectsSection({ activeFilter, onChangeFilter }) {
       }
 
       const vw = document.documentElement.clientWidth || window.innerWidth;
-      // Read all card rects before writing transforms to avoid layout thrashing
       const cardShifts = new Array(filteredProjects.length);
       for (let i = 0; i < filteredProjects.length; i += 1) {
         const card = cardRefs.current[i];
