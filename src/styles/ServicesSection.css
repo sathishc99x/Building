@@ -1,27 +1,31 @@
 ﻿/* =========================================================
-   SERVICES (4-Column Portrait Deck >=1024px, 2x2 Tablet 768-1023px, Vertical Accordion <768px)
+   SERVICES (70vh Horizontal Accordion >=1280px, 2x2 Tablet 900-1279px, Vertical Accordion <900px)
    ========================================================= */
 
 /* ---------- Header ---------- */
 .services-header-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1rem;
   margin-bottom: 2.25rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .services-header-grid {
     grid-template-columns: 7fr 5fr;
     gap: 3rem;
     align-items: center;
   }
+  .services-intro {
+    padding-top: 0;
+  }
 }
 
 .services-intro {
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.65;
-  color: rgba(0, 34, 71, 0.85);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.62;
+  color: rgba(0, 34, 71, 0.84);
+  margin: 0;
 }
 
 /* ---------- Deck container ---------- */
@@ -29,49 +33,59 @@
   display: none;
 }
 
-/* Tablet 2x2 grid (768px - 1023px) */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* Tablet 2x2 grid (900px - 1279px) */
+@media (min-width: 900px) and (max-width: 1279px) {
   .services-deck {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
   }
   .service-card {
-    height: 440px;
+    height: 46vh;
+    min-height: 400px;
   }
 }
 
-/* Desktop 4 equal portrait columns (>=1024px) */
-@media (min-width: 1024px) {
+/* Desktop 70vh horizontal hover accordion (>=1280px) */
+@media (min-width: 1280px) {
   .services-deck {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 0.75rem;
-  }
-  .service-card {
-    height: clamp(460px, 62vh, 600px);
+    height: 70vh;
+    height: 70svh;
+    min-height: 500px;
   }
 }
 
 /* ---------- Card ---------- */
 .service-card {
   position: relative;
+  min-height: 360px;
   overflow: hidden;
   border-radius: 2px;
   background-color: var(--charcoal);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.35rem 1.3rem 1.45rem;
-  text-decoration: none;
-  color: var(--white);
-  transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo),
-    opacity 0.75s var(--ease-expo);
+  padding: 1.5rem 1.35rem 1.6rem;
+  container-type: inline-size;
+  transition: flex-grow 0.65s var(--ease-accordion), opacity 0.75s var(--ease-expo),
+    transform 0.75s var(--ease-expo);
 }
 
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(0, 24, 51, 0.24);
+@media (min-width: 1280px) {
+  .service-card {
+    flex-basis: 0;
+    flex-grow: 1;
+    min-width: 190px;
+    padding: 1.45rem 1.3rem 1.55rem;
+  }
+  .services-deck:hover .service-card {
+    flex-grow: 0.78;
+  }
+  .services-deck .service-card:hover {
+    flex-grow: 2.6;
+  }
 }
 
 /* ---------- Card media ---------- */
@@ -104,7 +118,7 @@
 }
 
 .service-card:hover img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .service-card-scrim {
@@ -113,8 +127,8 @@
   background: linear-gradient(
     180deg,
     rgba(0, 24, 51, 0.04) 0%,
-    rgba(0, 24, 51, 0.14) 48%,
-    rgba(16, 22, 28, 0.84) 74%,
+    rgba(0, 24, 51, 0.14) 50%,
+    rgba(16, 22, 28, 0.84) 76%,
     rgba(14, 19, 24, 0.96) 100%
   );
   pointer-events: none;
@@ -143,10 +157,11 @@
 }
 
 .service-card .label-editorial {
-  font-size: 0.64rem;
+  font-size: 0.65rem;
   letter-spacing: 0.16em;
   color: var(--gold-bright);
   text-shadow: 0 1px 8px rgba(0, 24, 51, 0.75);
+  white-space: nowrap;
 }
 
 .service-card-arrow {
@@ -161,27 +176,49 @@
 }
 
 .service-card-title {
-  font-size: clamp(1.35rem, 1.75vw, 1.85rem);
+  font-size: clamp(1.35rem, 11.5cqi, 2.25rem);
   line-height: 1.05;
-  letter-spacing: 0.01em;
   margin-top: 0.42rem;
-  margin-bottom: 0.38rem;
-  color: var(--white);
+  margin-bottom: 0;
+  white-space: nowrap;
   text-shadow: 0 2px 12px rgba(0, 24, 51, 0.65);
 }
 
-.service-card-subtitle {
-  margin: 0;
-  font-size: 0.62rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: rgba(236, 243, 250, 0.82);
-  min-height: 2.7em;
+.service-card-expand {
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.45s ease, margin-top 0.45s ease;
 }
 
-/* ---------- Mobile vertical accordion (<768px) ---------- */
+@media (min-width: 1280px) {
+  .service-card-expand {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+  .service-card:hover .service-card-expand {
+    max-height: 12rem;
+    opacity: 1;
+    margin-top: 0.75rem;
+  }
+}
+
+.service-card-desc {
+  font-size: clamp(0.82rem, 1.1cqi + 0.5rem, 0.92rem);
+  line-height: 1.55;
+  color: rgba(236, 243, 250, 0.92);
+  margin: 0 0 1rem;
+  max-width: 44ch;
+}
+
+.service-card-cta {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+/* ---------- Mobile / small tablet vertical accordion (<900px) ---------- */
 .services-mobile-accordion {
   display: flex;
   flex-direction: column;
@@ -189,14 +226,14 @@
   border-bottom: 1px solid rgba(220, 179, 74, 0.55);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .services-mobile-accordion {
     display: none;
   }
 }
 
 .service-acc-item {
-  padding: 0.85rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid rgba(220, 179, 74, 0.45);
 }
 
@@ -210,7 +247,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.35rem 0;
+  padding: 0.4rem 0;
   background: transparent;
   border: none;
   text-align: left;
@@ -218,26 +255,20 @@
 }
 
 .service-acc-left {
-  flex: 1;
-  min-width: 0;
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.9rem;
 }
 
 .service-acc-title {
-  font-size: clamp(1.2rem, 4.6vw, 1.55rem);
-  line-height: 1.1;
+  font-size: clamp(1.25rem, 5vw, 1.55rem);
   color: var(--charcoal);
 }
 
 .service-acc-count {
-  margin-left: auto;
-  flex-shrink: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--gold-on-light);
 }
 
@@ -276,21 +307,11 @@
 .service-acc-desc {
   margin-top: 0.5rem;
   margin-bottom: 0.9rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: rgba(0, 34, 71, 0.85);
 }
 
 .services-mobile-accordion .service-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--charcoal-card);
 }
