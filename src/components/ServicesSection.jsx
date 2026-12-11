@@ -15,6 +15,13 @@ const IMAGE_MAP = {
   consultancy: consultancyImg,
 };
 
+const SUBTITLE_BY_ID = {
+  duplex: '24+ RESIDENTIAL DUPLEX BUILDS',
+  apartment: '30+ MULTI-FAMILY RESIDENTIAL BLOCKS',
+  plaza: '42+ COMMERCIAL PLAZAS & RETAIL HUBS',
+  consultancy: '55+ RESIDENTIAL, COMMERCIAL & INDUSTRIAL BUILDINGS',
+};
+
 export default function ServicesSection() {
   const sectionRef = useRef(null);
   const [openIndex, setOpenIndex] = useState(0);
@@ -39,35 +46,51 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* Desktop (>=1280px) horizontal accordion & Tablet (900px-1279px) 2x2 grid */}
+        {/* Desktop (>=1024px) 4-column equal cards & Tablet (768px-1023px) 2x2 grid */}
         <div className="services-deck">
-          {SERVICES.map((service, idx) => (
-            <article
-              key={service.id}
-              className={`service-card ratio-${idx} service-reveal reveal-batch-item`}
-            >
-              <img src={IMAGE_MAP[service.imageKey]} alt={service.title} className="photo-grade" />
-              <div className="service-card-scrim" />
-              <div className="service-card-body">
-                <span className="label-editorial">{service.eyebrow}</span>
-                <h3 className="font-display service-card-title">{service.title}</h3>
-                <div className="service-card-expand">
-                  <p className="service-card-desc">{service.description}</p>
-                  <a href="#contact" className="service-card-cta link-draw">
-                    <span>BOOK NOW</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
+          {SERVICES.map((service, idx) => {
+            const shortTag =
+              SUBTITLE_BY_ID[service.id] ||
+              service.shortTag ||
+              service.subtitle ||
+              service.description;
+
+            return (
+              <a
+                key={service.id}
+                href="#contact"
+                className={`service-card ratio-${idx} service-reveal reveal-batch-item`}
+              >
+                <img src={IMAGE_MAP[service.imageKey]} alt={service.title} className="photo-grade" />
+                <div className="service-card-scrim" />
+
+                <div className="service-card-body">
+                  <div className="service-card-divider" aria-hidden="true" />
+                  <div className="service-card-eyebrow-row">
+                    <span className="label-editorial">{service.eyebrow}</span>
+                    <span className="service-card-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </div>
+                  <h3 className="font-display service-card-title">{service.title}</h3>
+                  <p className="service-card-subtitle">{shortTag}</p>
                 </div>
-              </div>
-            </article>
-          ))}
+              </a>
+            );
+          })}
         </div>
 
-        {/* Mobile (<900px) vertical click accordion */}
+        {/* Mobile (<768px) vertical click accordion */}
         <div className="services-mobile-accordion">
           {SERVICES.map((service, idx) => {
             const isOpen = openIndex === idx;
             const [numPart, countPart] = service.eyebrow.split('·').map((s) => s.trim());
+            const shortTag =
+              SUBTITLE_BY_ID[service.id] ||
+              service.shortTag ||
+              service.subtitle ||
+              service.description;
+
             return (
               <div key={service.id} className="service-acc-item">
                 <button
@@ -100,7 +123,7 @@ export default function ServicesSection() {
                     <p className="label-editorial" style={{ marginTop: '0.85rem' }}>
                       {service.eyebrow}
                     </p>
-                    <p className="service-acc-desc">{service.description}</p>
+                    <p className="service-acc-desc">{shortTag}</p>
                     <a href="#contact" className="service-card-cta link-draw">
                       <span>BOOK NOW</span>
                       <span aria-hidden="true">↗</span>
