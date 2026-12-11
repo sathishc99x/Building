@@ -1,102 +1,144 @@
-﻿/* =========================================================
-   SERVICES (4-Column Portrait Deck >=1024px, 2x2 Tablet 768-1023px, Vertical Accordion <768px)
-   ========================================================= */
+﻿
+/* ============================================
+   SERVICES SECTION
+   Reference Image Design
+   Desktop: 4 Columns
+   Tablet: 2 Columns
+   Mobile: Accordion
+============================================ */
 
-/* ---------- Header ---------- */
+/* ---------- MAIN SECTION ---------- */
+
+.services-section {
+  background: #eee8df !important;
+  padding: 58px 0 34px;
+  overflow: hidden;
+}
+
+.services-section .container-editorial {
+  width: min(81%, 1080px);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ---------- HEADER ---------- */
+
 .services-header-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  margin-bottom: 2.25rem;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 65px;
+  align-items: center;
+  margin-bottom: 54px;
 }
 
-@media (min-width: 900px) {
-  .services-header-grid {
-    grid-template-columns: 7fr 5fr;
-    gap: 3rem;
-    align-items: center;
-  }
+.services-heading-content {
+  min-width: 0;
 }
+
+.services-heading-content .label-editorial {
+  display: block;
+  margin-bottom: 22px;
+  color: #a78b56;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+}
+
+.services-heading-content .section-heading {
+  max-width: 650px;
+  margin: 0;
+  color: #171715;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(48px, 5.1vw, 76px);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+/* ---------- INTRO TEXT ---------- */
 
 .services-intro {
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.65;
-  color: rgba(0, 34, 71, 0.85);
+  max-width: 440px;
+  margin: 0;
+  color: #393a3b;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.8;
 }
 
-/* ---------- Deck container ---------- */
+/* ---------- SERVICE GRID ---------- */
+
 .services-deck {
   display: none;
+  width: 100%;
 }
 
-/* Tablet 2x2 grid (768px - 1023px) */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .services-deck {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-  .service-card {
-    height: 440px;
-  }
-}
+/* ---------- SERVICE CARD ---------- */
 
-/* Desktop 4 equal portrait columns (>=1024px) */
-@media (min-width: 1024px) {
-  .services-deck {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .service-card {
-    height: clamp(460px, 62vh, 600px);
-  }
-}
-
-/* ---------- Card ---------- */
 .service-card {
   position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-  background-color: var(--charcoal);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.35rem 1.3rem 1.45rem;
+
+  min-width: 0;
+  overflow: hidden;
+
+  height: 560px;
+  padding: 22px 25px 26px;
+
+  color: #fff;
+  background: #171717;
   text-decoration: none;
-  color: var(--white);
-  transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo),
-    opacity 0.75s var(--ease-expo);
+
+  border-radius: 0;
+  isolation: isolate;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 .service-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(0, 24, 51, 0.24);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
-/* ---------- Card media ---------- */
+/* ---------- SERVICE IMAGE ---------- */
+
 .service-card img {
   position: absolute;
   inset: 0;
+  z-index: -2;
+
+  display: block;
   width: 100%;
   height: 100%;
+
   object-fit: cover;
-  object-position: center 40%;
-  filter: contrast(1.04) saturate(1.02);
-  backface-visibility: hidden;
-  transition: transform 0.7s var(--ease-expo);
+  object-position: center;
+
+  filter:
+    brightness(0.88)
+    contrast(1.05)
+    saturate(0.85);
+
+  transition: transform 0.8s ease;
 }
 
 .service-card.ratio-0 img {
-  object-position: 48% 42%;
+  object-position: 48% center;
 }
 
 .service-card.ratio-1 img {
-  object-position: center 36%;
+  object-position: 50% center;
 }
 
 .service-card.ratio-2 img {
-  object-position: 46% 38%;
+  object-position: 48% center;
 }
 
 .service-card.ratio-3 img {
@@ -104,146 +146,286 @@
 }
 
 .service-card:hover img {
-  transform: scale(1.05);
+  transform: scale(1.055);
 }
+
+/* ---------- IMAGE GRADIENT ---------- */
 
 .service-card-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 24, 51, 0.04) 0%,
-    rgba(0, 24, 51, 0.14) 48%,
-    rgba(16, 22, 28, 0.84) 74%,
-    rgba(14, 19, 24, 0.96) 100%
-  );
+  z-index: -1;
+
   pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 12, 14, 0.02) 0%,
+    rgba(10, 12, 14, 0.05) 35%,
+    rgba(10, 12, 14, 0.28) 58%,
+    rgba(10, 12, 14, 0.78) 79%,
+    rgba(10, 12, 14, 0.96) 100%
+  );
 }
 
-/* ---------- Card body ---------- */
+/* ---------- CARD CONTENT ---------- */
+
 .service-card-body {
   position: relative;
   z-index: 2;
-  color: var(--white);
+
+  width: 100%;
   min-width: 0;
+
+  color: #fff;
 }
 
 .service-card-divider {
-  width: 100%;
-  height: 1px;
-  background-color: rgba(220, 179, 74, 0.55);
-  margin-bottom: 0.75rem;
+  display: none;
 }
 
 .service-card-eyebrow-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+
+  gap: 8px;
+  margin-bottom: 15px;
 }
+
+/* PROJECT NUMBER */
 
 .service-card .label-editorial {
-  font-size: 0.64rem;
-  letter-spacing: 0.16em;
-  color: var(--gold-bright);
-  text-shadow: 0 1px 8px rgba(0, 24, 51, 0.75);
+  color: #d2ad65;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  letter-spacing: 0.18em;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
+/* ARROW */
+
 .service-card-arrow {
-  font-size: 0.85rem;
+  color: #d2ad65;
+  font-size: 17px;
   line-height: 1;
-  color: var(--gold-bright);
+
   transition: transform 0.3s ease;
 }
 
 .service-card:hover .service-card-arrow {
-  transform: translate(2px, -2px);
+  transform: translate(4px, -4px);
 }
+
+/* ---------- CARD TITLE ---------- */
 
 .service-card-title {
-  font-size: clamp(1.35rem, 1.75vw, 1.85rem);
+  margin: 0 0 5px;
+
+  color: #fff;
+
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 700;
+
   line-height: 1.05;
-  letter-spacing: 0.01em;
-  margin-top: 0.42rem;
-  margin-bottom: 0.38rem;
-  color: var(--white);
-  text-shadow: 0 2px 12px rgba(0, 24, 51, 0.65);
+  letter-spacing: -0.025em;
+
+  text-transform: uppercase;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.5);
 }
+
+/* ---------- CARD DESCRIPTION ---------- */
 
 .service-card-subtitle {
+  min-height: auto;
   margin: 0;
-  font-size: 0.62rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0.11em;
+
+  color: rgba(255, 255, 255, 0.83);
+
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: rgba(236, 243, 250, 0.82);
-  min-height: 2.7em;
 }
 
-/* ---------- Mobile vertical accordion (<768px) ---------- */
-.services-mobile-accordion {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(220, 179, 74, 0.55);
-  border-bottom: 1px solid rgba(220, 179, 74, 0.55);
-}
+/* ============================================
+   DESKTOP - 4 COLUMNS
+============================================ */
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
+
+  .services-deck {
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .service-card {
+    height: clamp(650px, 68vh, 780px);
+  }
+
   .services-mobile-accordion {
     display: none;
   }
+
+}
+
+/* ============================================
+   TABLET - 2 COLUMNS
+============================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .services-section .container-editorial {
+    width: 88%;
+  }
+
+  .services-header-grid {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 30px;
+    margin-bottom: 35px;
+  }
+
+  .services-heading-content .section-heading {
+    font-size: clamp(42px, 5.5vw, 58px);
+  }
+
+  .services-intro {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .services-deck {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .service-card {
+    height: 560px;
+    padding: 22px;
+  }
+
+  .services-mobile-accordion {
+    display: none;
+  }
+
+}
+
+/* ============================================
+   MOBILE ACCORDION
+============================================ */
+
+.services-mobile-accordion {
+  display: flex;
+  flex-direction: column;
+
+  border-top: 1px solid rgba(167, 139, 86, 0.5);
+  border-bottom: 1px solid rgba(167, 139, 86, 0.5);
 }
 
 .service-acc-item {
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(220, 179, 74, 0.45);
+  padding: 15px 0;
+
+  border-bottom:
+    1px solid rgba(167, 139, 86, 0.35);
 }
 
 .service-acc-item:last-child {
   border-bottom: none;
 }
 
+/* ACCORDION BUTTON */
+
 .service-acc-trigger {
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.35rem 0;
-  background: transparent;
+
+  gap: 10px;
+  width: 100%;
+
+  padding: 5px 0;
+
   border: none;
+  background: transparent;
+
   text-align: left;
   cursor: pointer;
 }
 
 .service-acc-left {
-  flex: 1;
-  min-width: 0;
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 10px;
 }
 
-.service-acc-title {
-  font-size: clamp(1.2rem, 4.6vw, 1.55rem);
-  line-height: 1.1;
-  color: var(--charcoal);
+/* NUMBER */
+
+.service-acc-number {
+  flex-shrink: 0;
+
+  color: #a78b56;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
+
+/* TITLE */
+
+.service-acc-title {
+  color: #171715;
+
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(19px, 4vw, 25px);
+  font-weight: 700;
+
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* PROJECT COUNT */
 
 .service-acc-count {
   margin-left: auto;
-  flex-shrink: 0;
-  font-size: 0.72rem;
+
+  color: #9d814e;
+
+  font-size: 10px;
   font-weight: 600;
+
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-on-light);
+  white-space: nowrap;
 }
 
+/* CHEVRON */
+
 .service-acc-chevron {
-  color: var(--gold-on-light);
   flex-shrink: 0;
+
+  color: #a78b56;
+
   transition: transform 0.3s ease;
 }
 
@@ -251,46 +433,143 @@
   transform: rotate(180deg);
 }
 
+/* ---------- ACCORDION CONTENT ---------- */
+
 .service-acc-panel {
-  padding-top: 0.75rem;
-  padding-bottom: 0.5rem;
+  padding: 15px 0 5px;
 }
+
+/* IMAGE */
 
 .service-acc-img-wrap {
   position: relative;
-  aspect-ratio: 4 / 3;
+
   width: 100%;
+  aspect-ratio: 4 / 3;
+
   overflow: hidden;
-  border-radius: 2px;
-  background-color: var(--charcoal);
+
+  background: #171717;
 }
 
 .service-acc-img-wrap img {
+  display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
-  object-position: center 40%;
-  filter: contrast(1.04) saturate(1.02);
+  object-position: center;
 }
 
-.service-acc-desc {
-  margin-top: 0.5rem;
-  margin-bottom: 0.9rem;
-  font-size: 0.82rem;
+/* EYEBROW */
+
+.service-acc-eyebrow {
+  margin: 15px 0 5px;
+
+  color: #a78b56;
+
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.55;
-  color: rgba(0, 34, 71, 0.85);
+  letter-spacing: 0.15em;
 }
+
+/* DESCRIPTION */
+
+.service-acc-desc {
+  margin: 10px 0 15px;
+
+  color: #393a3b;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+/* BOOK NOW */
 
 .services-mobile-accordion .service-card-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
+
+  gap: 8px;
+
+  color: #927443;
+
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--charcoal-card);
+
+  letter-spacing: 0.15em;
+
+  text-decoration: none;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
+@media (max-width: 767px) {
+
+  .services-section {
+    padding: 55px 0 45px;
+  }
+
+  .services-section .container-editorial {
+    width: 88%;
+  }
+
+  .services-header-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+
+    margin-bottom: 30px;
+  }
+
+  .services-heading-content .label-editorial {
+    font-size: 9px;
+    margin-bottom: 15px;
+  }
+
+  .services-heading-content .section-heading {
+    font-size: clamp(40px, 11vw, 58px);
+    line-height: 0.98;
+  }
+
+  .services-intro {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .services-deck {
+    display: none;
+  }
+
+  .services-mobile-accordion {
+    display: flex;
+  }
+
+}
+
+/* ============================================
+   SMALL MOBILE
+============================================ */
+
+@media (max-width: 380px) {
+
+  .services-section .container-editorial {
+    width: 90%;
+  }
+
+  .service-acc-left {
+    gap: 7px;
+  }
+
+  .service-acc-count {
+    font-size: 9px;
+  }
+
 }
