@@ -121,4 +121,15 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stone);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.about-caption-name {
+  color: var(--charcoal);
+  font-weight: 800;
+  background-color: rgba(239, 197, 89, 0.28);
+  border-bottom: 2px solid var(--gold-main);
+  padding: 1px 6px;
+  border-radius: 2px;
 }
