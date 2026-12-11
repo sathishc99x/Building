@@ -15,8 +15,8 @@ function damp(current, target, lambda, dt) {
   return THREE.MathUtils.lerp(current, target, 1 - Math.exp(-lambda * dt));
 }
 
-function createSandTextures(maxAnisotropy = 4) {
-  const size = 512;
+function createSandTextures(maxAnisotropy = 4, texSize = 512) {
+  const size = texSize;
   const colorCanvas = document.createElement('canvas');
   colorCanvas.width = size;
   colorCanvas.height = size;
@@ -93,13 +93,13 @@ function createSandTextures(maxAnisotropy = 4) {
   colorTex.wrapS = THREE.RepeatWrapping;
   colorTex.wrapT = THREE.RepeatWrapping;
   colorTex.repeat.set(34, 34);
-  colorTex.anisotropy = Math.min(8, maxAnisotropy);
+  colorTex.anisotropy = Math.min(4, maxAnisotropy);
 
   const bumpTex = new THREE.CanvasTexture(bumpCanvas);
   bumpTex.wrapS = THREE.RepeatWrapping;
   bumpTex.wrapT = THREE.RepeatWrapping;
   bumpTex.repeat.set(34, 34);
-  bumpTex.anisotropy = Math.min(8, maxAnisotropy);
+  bumpTex.anisotropy = Math.min(4, maxAnisotropy);
 
   return { colorTex, bumpTex };
 }
@@ -242,7 +242,7 @@ function createWorker(x, y, z, shirtColor = 0xe8590c, helmetColor = 0xfacc15) {
 }
 
 const MIN_CAMERA_Y = 3.2;
-const MIN_LOOK_Y = 1.0;
+const MIN_LOOK_Y = 0.6;
 const MIN_PHI = 0.22;
 const MAX_PHI = Math.PI / 2 - 0.14;
 
@@ -365,6 +365,8 @@ const BuildingScene = React.memo(function BuildingScene({
     const container = mountRef.current;
     if (!container) return undefined;
 
+    const isMobileViewport = window.innerWidth < 900;
+
     const scene = new THREE.Scene();
     const fog = new THREE.Fog(0xd2c6b8, 70, 210);
     scene.fog = fog;
@@ -383,51 +385,64 @@ const BuildingScene = React.memo(function BuildingScene({
 
     const camera = new THREE.PerspectiveCamera(getResponsiveFov(initialAspect), initialAspect, 0.2, 320);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: !isMobileViewport,
+      powerPreference: 'high-performance',
+    });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.setPixelRatio(isMobileViewport ? 1 : Math.min(window.devicePixelRatio, 1.5));
+    renderer.shadowMap.enabled = !isMobileViewport;
+    if (!isMobileViewport) {
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+    }
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTex = pmremGenerator.fromScene(roomEnv, 0.04).texture;
-    roomEnv.dispose();
-    scene.environment = envTex;
-    scene.environmentIntensity = 0.45;
+    let pmremGenerator = null;
+    let envTex = null;
+    if (!isMobileViewport) {
+      pmremGenerator = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      envTex = pmremGenerator.fromScene(roomEnv, 0.04).texture;
+      roomEnv.dispose();
+      scene.environment = envTex;
+      scene.environmentIntensity = 0.45;
+    }
 
     const skyMat = createSkyDomeMaterial();
-    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(185, 32, 24), skyMat);
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(185, 24, 18), skyMat);
     scene.add(skyDome);
 
-    const hemiLight = new THREE.HemisphereLight(0xcad6e5, 0x7c674c, 0.78);
+    const hemiLight = new THREE.HemisphereLight(0xcad6e5, 0x7c674c, 0.85);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xffe8cf, 2.2);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = window.innerWidth >= 900 ? 1536 : 1024;
-    sunLight.shadow.mapSize.height = window.innerWidth >= 900 ? 1536 : 1024;
-    sunLight.shadow.camera.near = 2;
-    sunLight.shadow.camera.far = 140;
-    const sd = 34;
-    sunLight.shadow.camera.left = -sd;
-    sunLight.shadow.camera.right = sd;
-    sunLight.shadow.camera.top = sd;
-    sunLight.shadow.camera.bottom = -sd;
+    const sunLight = new THREE.DirectionalLight(0xffe8cf, 2.25);
+    sunLight.castShadow = !isMobileViewport;
+    if (!isMobileViewport) {
+      sunLight.shadow.mapSize.width = 1536;
+      sunLight.shadow.mapSize.height = 1536;
+      sunLight.shadow.camera.near = 2;
+      sunLight.shadow.camera.far = 140;
+      const sd = 34;
+      sunLight.shadow.camera.left = -sd;
+      sunLight.shadow.camera.right = sd;
+      sunLight.shadow.camera.top = sd;
+      sunLight.shadow.camera.bottom = -sd;
+    }
     scene.add(sunLight);
 
-    const fillLight = new THREE.DirectionalLight(0xc6d8ec, 0.55);
+    const fillLight = new THREE.DirectionalLight(0xc6d8ec, 0.6);
     fillLight.position.set(-32, 18, -28);
     scene.add(fillLight);
 
     // 1. Realistic Sand Ground, Street & Cleared Pad (Before Completion)
     const { colorTex: sandColorTex, bumpTex: sandBumpTex } = createSandTextures(
-      renderer.capabilities.getMaxAnisotropy()
+      renderer.capabilities.getMaxAnisotropy(),
+      isMobileViewport ? 256 : 512
     );
-    const groundGeo = new THREE.PlaneGeometry(240, 240, 64, 64);
+    const groundSegments = isMobileViewport ? 32 : 64;
+    const groundGeo = new THREE.PlaneGeometry(240, 240, groundSegments, groundSegments);
     groundGeo.rotateX(-Math.PI / 2);
     const gPos = groundGeo.attributes.position;
     for (let i = 0; i < gPos.count; i += 1) {
@@ -2147,7 +2162,8 @@ const BuildingScene = React.memo(function BuildingScene({
           finalPos.y += -mouseParallaxRef.current.y * 0.68;
         }
       } else {
-        targetLook.y = Math.max(MIN_LOOK_Y, targetLook.y - 0.5);
+        // Shift building slightly higher in viewport so it clears the bottom control dock
+        targetLook.y = Math.max(MIN_LOOK_Y, targetLook.y - 1.15);
       }
 
       finalPos.y = Math.max(MIN_CAMERA_Y, finalPos.y);
@@ -2224,8 +2240,8 @@ const BuildingScene = React.memo(function BuildingScene({
       sandBumpTex.dispose();
       plasterTex.dispose();
       plotSignTex.dispose();
-      envTex.dispose();
-      pmremGenerator.dispose();
+      if (envTex) envTex.dispose();
+      if (pmremGenerator) pmremGenerator.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

@@ -7,6 +7,7 @@ import { BUILD_STAGES } from '../data/siteData';
 export default function BuildSequenceSection() {
   const outerRef = useRef(null);
   const liveProgressRef = useRef(0);
+  const sliderRef = useRef(null);
   const [hudProgress, setHudProgress] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isXray, setIsXray] = useState(false);
@@ -21,12 +22,11 @@ export default function BuildSequenceSection() {
     isPlayingRef.current = isPlaying;
   }, [isPlaying]);
 
-  // Event-driven scroll reader: updates liveProgressRef on scroll without layout thrashing
-  // and resumes automatically after manual slider/stage interactions once the user scrolls.
+  // Event-driven scroll reader: updates liveProgressRef & slider directly on scroll
+  // and only triggers React re-renders when the active stage changes (eliminates scroll lag).
   useEffect(() => {
     let rafId = 0;
-    let lastWeek = -1;
-    let lastPct = -1;
+    let lastStage = -1;
     let isVisible = true;
 
     const updateFromScroll = () => {
@@ -45,11 +45,15 @@ export default function BuildSequenceSection() {
       if (scrollable > 0) {
         const clamped = Math.max(0, Math.min(1, -rect.top / scrollable));
         liveProgressRef.current = clamped;
-        const wk = Math.max(1, Math.min(42, Math.round(1 + clamped * 41)));
-        const pct = Math.round(clamped * 100);
-        if (wk !== lastWeek || pct !== lastPct) {
-          lastWeek = wk;
-          lastPct = pct;
+
+        if (sliderRef.current) {
+          sliderRef.current.value = Math.round(clamped * 1000);
+          sliderRef.current.style.background = `linear-gradient(90deg, #EFC559 ${clamped * 100}%, rgba(255, 255, 255, 0.2) ${clamped * 100}%)`;
+        }
+
+        const nextStage = Math.min(5, Math.max(1, Math.floor(clamped * 5) + 1));
+        if (nextStage !== lastStage) {
+          lastStage = nextStage;
           setHudProgress(clamped);
         }
       }
@@ -171,7 +175,7 @@ export default function BuildSequenceSection() {
           </div>
         )}
 
-        {/* Right Floating Stage Details Card (Pinned Top-Left Compact Header on Mobile) */}
+        {/* Right Floating Stage Details Card (Pinned Top Compact Header on Mobile) */}
         <aside className="hud-stage-card" aria-live="polite">
           <div className="hud-stage-top">
             <span>STAGE {activeStage.code} OF 05</span>
@@ -238,7 +242,7 @@ export default function BuildSequenceSection() {
 
         <div className="hud-mobile-spacer" aria-hidden="true" />
 
-        {/* Bottom-left Interactive Control Dock */}
+        {/* Bottom Interactive Control Dock */}
         <div className="hud-bottom-dock">
           <div className="dock-top-row">
             <button type="button" className="dock-play-btn" onClick={handlePlayToggle}>
@@ -253,6 +257,7 @@ export default function BuildSequenceSection() {
             </button>
 
             <input
+              ref={sliderRef}
               type="range"
               min="0"
               max="1000"
