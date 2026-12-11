@@ -1,63 +1,38 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import '../styles/Preloader.css';
 import brandLogo from '../assets/sapthashree-logo.png';
 
 export default function Preloader() {
   const [phase, setPhase] = useState('loading'); // 'loading' | 'exiting' | 'done'
-  const barRef = useRef(null);
-  const pctRef = useRef(null);
+  const [percent, setPercent] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPhase('done');
-      return undefined;
-    }
-
-    const duration = 3000; // 3 seconds total
-    let rafId = 0;
-    let startTime = null;
-    let lastShown = -1;
-    let exitTimer = 0;
-    let doneTimer = 0;
-
-    // Lock body scroll while preloader is active
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const tick = (now) => {
-      if (startTime === null) startTime = now;
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / duration);
-      // Smooth ease-out curve from 0% to 100%
-      const eased = 1 - Math.pow(1 - t, 2.2);
-      const pct = Math.round(eased * 100);
+    let current = 0;
+    let exitTimer = 0;
+    let doneTimer = 0;
 
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${eased})`;
-      }
-      if (pctRef.current && pct !== lastShown) {
-        lastShown = pct;
-        pctRef.current.textContent = `${String(pct).padStart(2, '0')}%`;
-      }
+    // 50ms x 100 steps = 5000ms (5 seconds)
+    const intervalId = window.setInterval(() => {
+      current += 1;
+      setPercent(current);
 
-      if (t < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        exitTimer = window.setTimeout(() => setPhase('exiting'), 120);
+      if (current >= 100) {
+        window.clearInterval(intervalId);
+        exitTimer = window.setTimeout(() => setPhase('exiting'), 150);
         doneTimer = window.setTimeout(() => {
           document.body.style.overflow = prevOverflow;
           setPhase('done');
-        }, 520);
+        }, 550);
       }
-    };
-
-    // Start after first paint so 00% -> 100% never jumps
-    rafId = requestAnimationFrame(tick);
+    }, 50);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      clearTimeout(exitTimer);
-      clearTimeout(doneTimer);
+      window.clearInterval(intervalId);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(doneTimer);
       document.body.style.overflow = prevOverflow;
     };
   }, []);
@@ -89,9 +64,12 @@ export default function Preloader() {
 
         <div className="preloader-progress-wrap">
           <div className="preloader-bar-track">
-            <div ref={barRef} className="preloader-bar-fill" />
+            <div
+              className="preloader-bar-fill"
+              style={{ transform: `scaleX(${percent / 100})` }}
+            />
           </div>
-          <span ref={pctRef} className="preloader-pct">00%</span>
+          <span className="preloader-pct">{percent}%</span>
         </div>
       </div>
     </div>
