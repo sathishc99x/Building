@@ -22,9 +22,15 @@ export default function PricingSection({ onRequestQuote }) {
   const sectionRef = useRef(null);
   useRevealBatch(sectionRef, '.reveal-batch-item', 120);
 
-  const orderedPackages = ['basic', 'premium', 'standard']
+  // Order: Basic -> Standard (Center & Most Popular) -> Premium
+  const orderedPackages = ['basic', 'standard', 'premium']
     .map((id) => PACKAGES.find((p) => p.id === id))
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((pkg) => ({
+      ...pkg,
+      popular: pkg.id === 'standard',
+      isPopular: pkg.id === 'standard',
+    }));
 
   const handleCardQuote = (pkg) => {
     if (!onRequestQuote) return;
