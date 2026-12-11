@@ -176,7 +176,9 @@ export default function AboutSection() {
             </div>
           </div>
           <div className="about-caption">
-            <span className="about-caption-name">RAKESH DAYALAN</span>, FOUNDER &amp; CEO — SAPTHASHREE CONSTRUCTION
+            <span className="about-caption-name">RAKESH DAYALAN</span>
+            <span>FOUNDER &amp; CEO</span>
+            <span>SAPTHASHREE CONSTRUCTION</span>
           </div>
         </div>
       </div>
