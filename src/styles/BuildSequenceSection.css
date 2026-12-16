@@ -513,7 +513,8 @@
     justify-content: space-between;
     padding: 12px 3.5vw 0;
   }
-  .hud-mobile-spacer {
+  .hud-mobile-spacer,
+  .hud-bottom-dock {
     display: none;
   }
   .hud-handed-over-plaque {
@@ -523,63 +524,6 @@
     right: auto;
     font-size: 10px;
     padding: 0.26rem 0.58rem;
-  }
-
-  /* Play Button & Controls Dock Pinned to Top */
-  .hud-bottom-dock {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    width: 100%;
-    max-width: none;
-    z-index: 35;
-    padding: 0.5rem 0.6rem;
-    backdrop-filter: none;
-    background-color: rgba(0, 34, 71, 0.96);
-    box-sizing: border-box;
-  }
-  .dock-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.45rem;
-    padding-bottom: 0.42rem;
-  }
-  .dock-play-btn {
-    height: 30px;
-    min-height: 30px;
-    padding: 0 0.62rem;
-    font-size: 0.66rem;
-    flex-shrink: 0;
-  }
-  .dock-slider {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .dock-weeks-label {
-    font-size: 0.62rem;
-    flex-shrink: 0;
-  }
-  .dock-reset-mobile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    height: 30px;
-    padding: 0 0.55rem;
-    font-size: 0.62rem;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .dock-stages-row {
-    padding-top: 0.42rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .dock-stages-row::-webkit-scrollbar {
-    display: none;
   }
 
   /* Compact Stage Card Pinned to Bottom */
