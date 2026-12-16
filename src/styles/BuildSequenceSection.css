@@ -518,82 +518,27 @@
   }
   .hud-handed-over-plaque {
     top: auto;
-    bottom: 108px;
+    bottom: 130px;
     left: 3.5vw;
     right: auto;
     font-size: 10px;
     padding: 0.26rem 0.58rem;
   }
 
-  /* Compact Stage Card at Top - Full Width, Single-Line Header */
-  .hud-stage-card {
-    display: block !important;
-    position: relative !important;
-    z-index: 25 !important;
-    top: auto !important;
-    right: auto !important;
-    left: auto !important;
-    transform: none !important;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding: 0.62rem 0.85rem;
-    flex-shrink: 0;
-    box-sizing: border-box;
-  }
-  .hud-stage-card .hud-stage-top {
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-    padding-bottom: 0.4rem;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .hud-stage-card .hud-stage-badge-row {
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 0.45rem;
-  }
-  .hud-stage-card .hud-stage-num {
-    width: 30px;
-    height: 30px;
-    font-size: 1rem;
-  }
-  .hud-stage-card .hud-stage-weeks {
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-  }
-  .hud-stage-card .hud-stage-tags {
-    font-size: 0.56rem;
-    letter-spacing: 0.08em;
-    margin-top: 0.1rem;
-  }
-  .hud-stage-card .hud-stage-title {
-    font-size: 1.38rem;
-    line-height: 1.05;
-    margin-top: 0.42rem;
-    margin-bottom: 0;
-  }
-  .hud-stage-card .hud-active-box,
-  .hud-stage-card .hud-stage-desc,
-  .hud-stage-card .hud-activities-heading,
-  .hud-stage-card .hud-activity-list,
-  .hud-stage-card .hud-stage-footer,
-  .hud-stage-card .hud-top-row2 {
-    display: none;
-  }
-
-  /* Bottom Control Dock Pinned Cleanly to Bottom Edge (Building Fully Clear Above) */
+  /* Play Button & Controls Dock Pinned to Top */
   .hud-bottom-dock {
-    position: absolute;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    left: 3.5vw;
-    right: 3.5vw;
-    width: auto;
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
     max-width: none;
     z-index: 35;
     padding: 0.5rem 0.6rem;
     backdrop-filter: none;
     background-color: rgba(0, 34, 71, 0.96);
+    box-sizing: border-box;
   }
   .dock-top-row {
     display: flex;
@@ -634,6 +579,63 @@
     -webkit-overflow-scrolling: touch;
   }
   .dock-stages-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Compact Stage Card Pinned to Bottom */
+  .hud-stage-card {
+    display: block !important;
+    position: absolute !important;
+    z-index: 25 !important;
+    top: auto !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    left: 3.5vw !important;
+    right: 3.5vw !important;
+    transform: none !important;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 0.62rem 0.85rem;
+    box-sizing: border-box;
+  }
+  .hud-stage-card .hud-stage-top {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    padding-bottom: 0.4rem;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .hud-stage-card .hud-stage-badge-row {
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.45rem;
+  }
+  .hud-stage-card .hud-stage-num {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+  .hud-stage-card .hud-stage-weeks {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+  .hud-stage-card .hud-stage-tags {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    margin-top: 0.1rem;
+  }
+  .hud-stage-card .hud-stage-title {
+    font-size: 1.38rem;
+    line-height: 1.05;
+    margin-top: 0.42rem;
+    margin-bottom: 0;
+  }
+  .hud-stage-card .hud-active-box,
+  .hud-stage-card .hud-stage-desc,
+  .hud-stage-card .hud-activities-heading,
+  .hud-stage-card .hud-activity-list,
+  .hud-stage-card .hud-stage-footer,
+  .hud-stage-card .hud-top-row2 {
     display: none;
   }
 }
