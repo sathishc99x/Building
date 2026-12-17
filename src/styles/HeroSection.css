@@ -1,36 +1,55 @@
-﻿/* HeroSection.css */
+﻿
 /* =========================================================
+   SAPTHASHREE CONSTRUCTION
    HERO SECTION
-   ========================================================= */
+   DESKTOP / LAPTOP / TABLET / MOBILE
+========================================================= */
+
+/* ---------- MAIN SECTION ---------- */
+
 .hero-section {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   height: auto;
+
   background-color: var(--charcoal);
   color: var(--white);
+
   overflow: hidden;
+
   display: flex;
   flex-direction: column;
 }
 
+/* ---------- CURSOR FIX ---------- */
+
+/* Keep native cursor visible.
+   Avoid cursor:none when custom cursor is unavailable. */
+
 @media (hover: hover) and (pointer: fine) {
-  .site-header,
-  .site-header a,
-  .site-header button,
   .hero-section,
   .hero-section a,
   .hero-section button {
-    cursor: none;
+    cursor: auto;
+  }
+
+  .hero-section a,
+  .hero-section button {
+    cursor: pointer;
   }
 }
+
+/* ---------- BACKGROUND ---------- */
 
 .hero-bg-wrap,
 .hero-bg-wrap.photo-vignette {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
   overflow: hidden;
   pointer-events: none;
 }
@@ -38,18 +57,24 @@
 .hero-bg-img {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
   background-size: cover;
   background-position: 68% center;
   background-repeat: no-repeat;
+
   transform-origin: center center;
   will-change: transform;
 }
 
+/* ---------- LEFT OVERLAY ---------- */
+
 .hero-scrim-left {
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
     90deg,
     rgba(0, 34, 71, 0.94) 0%,
@@ -59,12 +84,16 @@
   );
 }
 
+/* ---------- BOTTOM OVERLAY ---------- */
+
 .hero-scrim-bottom {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
+
   height: 36%;
+
   background: linear-gradient(
     180deg,
     rgba(0, 24, 51, 0) 0%,
@@ -73,11 +102,19 @@
   );
 }
 
-/* Staggered Entrance */
+/* =========================================================
+   STAGGERED ENTRANCE ANIMATION
+========================================================= */
+
 .hero-reveal-item {
   opacity: 0;
+
   transform: translate3d(0, 20px, 0);
-  transition: opacity 0.75s var(--ease-expo), transform 0.75s var(--ease-expo);
+
+  transition:
+    opacity 0.75s var(--ease-expo),
+    transform 0.75s var(--ease-expo);
+
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -86,42 +123,63 @@
   transform: translate3d(0, 0, 0);
 }
 
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
 .hero-content {
   position: relative;
   z-index: 5;
+
   margin-top: auto;
   margin-bottom: auto;
+
   padding-top: 84px;
   padding-bottom: 1.25rem;
 }
+
+/* ---------- EYEBROW ---------- */
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
+
   gap: 0.6rem;
+
   color: var(--gold-muted);
+
   font-size: clamp(0.74rem, 2.2vw, 0.9rem);
+
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+
   margin-bottom: 1rem;
+
   max-width: 100%;
 }
 
 .hero-pin-icon {
   color: var(--pin-red);
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+
+  filter: drop-shadow(
+    0 1px 4px rgba(0, 0, 0, 0.45)
+  );
 }
 
 .hero-eyebrow-line {
   width: 28px;
   height: 1px;
+
   flex-shrink: 0;
+
   background-color: var(--gold-muted);
+
   transform-origin: left center;
   transform: scaleX(0);
+
   transition: transform 0.65s var(--ease-expo);
 }
 
@@ -129,10 +187,16 @@
   transform: scaleX(1);
 }
 
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
 .hero-title {
   font-size: clamp(2.45rem, 6.4vw, 5.65rem);
+
   line-height: 1.25;
   letter-spacing: -0.015em;
+
   max-width: 16ch;
 }
 
@@ -142,6 +206,7 @@
 
 .hero-title-gold {
   color: var(--gold-headline);
+
   text-shadow: 0 4px 24px rgba(0, 24, 51, 0.45);
 }
 
@@ -151,13 +216,22 @@
 
 .hero-accent-bar {
   display: block;
+
   width: calc(100% + clamp(16px, 2.5vw, 32px));
   height: 4px;
-  background: linear-gradient(90deg, var(--gold-headline) 0%, var(--gold-main) 100%);
+
+  background: linear-gradient(
+    90deg,
+    var(--gold-headline) 0%,
+    var(--gold-main) 100%
+  );
+
   margin-top: 0.85rem;
   margin-bottom: 1.2rem;
+
   transform-origin: left center;
   transform: scaleX(0);
+
   transition: transform 0.65s var(--ease-expo) 0.25s;
 }
 
@@ -165,67 +239,149 @@
   transform: scaleX(1);
 }
 
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
 .hero-subcopy {
   max-width: 540px;
+
   font-size: clamp(0.95rem, 1.4vw, 1.04rem);
+
   line-height: 1.58;
+
   color: rgba(246, 246, 246, 0.92);
+
   margin-bottom: 1.5rem;
 }
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+
   gap: 1.5rem 1.75rem;
 }
 
 .hero-explore-link {
   display: inline-flex;
   align-items: center;
+
   gap: 0.45rem;
+
   font-size: 0.78rem;
   font-weight: 700;
+
   letter-spacing: 0.16em;
   text-transform: uppercase;
+
   color: var(--white);
 }
+
+/* =========================================================
+   BOTTOM BAR
+========================================================= */
 
 .hero-bottom-bar {
   position: relative;
   z-index: 6;
+
   padding-bottom: 1.15rem;
 }
 
 .hero-bottom-inner {
   border-top: 1px solid rgba(220, 179, 74, 0.28);
+
   padding-top: 0.85rem;
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+
   gap: 0.75rem 1rem;
 }
 
-.hero-zones {
-  font-size: 0.75rem;
+/* =========================================================
+   LOCATION & SERVICES MARQUEE
+========================================================= */
+
+.hero-zones-marquee {
+  display: block;
+
+  width: auto;
+  max-width: 75%;
+  min-width: 0;
+
+  padding: 0;
+
+  border: none;
+  outline-offset: 4px;
+
+  background: transparent;
+
   color: rgba(246, 246, 246, 0.84);
+
+  font: inherit;
+  text-align: left;
+
+  overflow: visible;
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-zones-track {
+  display: flex;
+  align-items: center;
+
+  width: auto;
+}
+
+.hero-zones-content {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
 }
 
-.hero-zones span.sep {
+.hero-zones-content > span {
   margin: 0 0.65rem;
+
   color: var(--gold-muted);
 }
 
+/* Desktop static text */
+
+.hero-zones-content:nth-child(2) {
+  display: none;
+}
+
+/* =========================================================
+   SCROLL CUE
+========================================================= */
+
 .hero-scroll-cue {
   display: none;
+
   align-items: center;
   gap: 0.75rem;
+
   font-size: 0.68rem;
   font-weight: 600;
+
   letter-spacing: 0.2em;
   text-transform: uppercase;
+
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -235,7 +391,14 @@
   }
 }
 
+/* =========================================================
+   MOBILE & TABLET
+========================================================= */
+
 @media (max-width: 767px) {
+
+  /* Background */
+
   .hero-bg-img {
     background-position: 58% 45%;
   }
@@ -249,17 +412,24 @@
     );
   }
 
+  /* Main content */
+
   .hero-content {
     min-width: 0;
     width: 100%;
+
     padding-top: 92px;
     padding-bottom: 1.5rem;
   }
 
+  /* Eyebrow */
+
   .hero-eyebrow {
     gap: 0.42rem;
+
     font-size: 0.68rem;
     letter-spacing: 0.11em;
+
     margin-bottom: 0.85rem;
   }
 
@@ -268,9 +438,13 @@
     display: none;
   }
 
+  /* Title */
+
   .hero-title {
     font-size: clamp(1.95rem, 8.6vw, 3rem);
+
     line-height: 1.18;
+
     max-width: 100%;
   }
 
@@ -280,18 +454,26 @@
 
   .hero-accent-bar {
     width: 100%;
+
     margin-top: 0.65rem;
     margin-bottom: 1rem;
   }
 
+  /* Description */
+
   .hero-subcopy {
     font-size: 0.92rem;
+
     line-height: 1.55;
+
     margin-bottom: 1.25rem;
   }
 
+  /* Buttons */
+
   .hero-actions {
     flex-wrap: wrap;
+
     gap: 0.85rem 1.1rem;
   }
 
@@ -302,44 +484,178 @@
   .hero-explore-link {
     display: inline-flex;
     align-items: center;
+
     gap: 0.35rem;
+
     font-size: 0.72rem;
     letter-spacing: 0.11em;
+
     white-space: nowrap;
   }
+
+  /* Bottom bar */
 
   .hero-bottom-bar {
     padding-bottom: 0.95rem;
   }
 
-  /* Single-line scrollable locations & services strip on mobile */
-  .hero-zones {
-    min-width: 0;
+  .hero-bottom-inner {
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0.75rem;
+  }
+
+  /* Moving marquee */
+
+  .hero-zones-marquee {
+    display: block;
+
+    width: 100%;
     max-width: 100%;
-    font-size: 0.64rem;
-    line-height: 1.3;
+    min-width: 0;
+
+    overflow: hidden;
+
     white-space: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding-right: 0;
+
+    font-size: 0.68rem;
+    line-height: 1.5;
+
+    touch-action: pan-y;
   }
 
-  .hero-zones::-webkit-scrollbar {
-    display: none;
+  .hero-zones-track {
+    display: flex;
+
+    width: max-content;
+
+    animation: heroZonesMove 24s linear infinite;
+
+    will-change: transform;
   }
 
-  .hero-zones span.sep {
-    margin: 0 0.45rem;
+  .hero-zones-content {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    padding-right: 2rem;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.015em;
+  }
+
+  .hero-zones-content > span {
+    margin: 0 0.5rem;
+  }
+
+  /* Pause on tap */
+
+  .hero-zones-marquee.is-paused .hero-zones-track {
+    animation-play-state: paused;
+  }
+
+  /* Scroll cue */
+
+  .hero-scroll-cue {
+    display: inline-flex;
+    align-self: flex-end;
+
+    font-size: 0.64rem;
   }
 }
 
+/* =========================================================
+   MARQUEE ANIMATION
+========================================================= */
+
+@keyframes heroZonesMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .hero-content {
+    padding-top: 82px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 8.3vw, 2.3rem);
+  }
+
+  .hero-subcopy {
+    font-size: 0.86rem;
+  }
+
+  .hero-actions {
+    gap: 0.75rem;
+  }
+
+  .hero-explore-link {
+    font-size: 0.66rem;
+  }
+
+  .hero-zones-content {
+    font-size: 0.65rem;
+  }
+}
+
+/* =========================================================
+   LANDSCAPE MOBILE
+========================================================= */
+
+@media (max-height: 480px) and (max-width: 900px) {
+
+  .hero-content {
+    padding-top: 75px;
+    padding-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+  }
+
+  .hero-subcopy {
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-bottom-bar {
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
   .hero-reveal-item,
   .hero-eyebrow-line,
   .hero-accent-bar {
     opacity: 1;
+
     transform: none;
+
     transition: none;
+  }
+
+  .hero-zones-track {
+    animation: none !important;
   }
 }
