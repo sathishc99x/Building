@@ -148,10 +148,10 @@ function createSkyDomeMaterial() {
     side: THREE.BackSide,
     depthWrite: false,
     uniforms: {
-      uTopColor: { value: new THREE.Color('#6682a3') },
-      uHorizonColor: { value: new THREE.Color('#d2c6b8') },
+      uTopColor: { value: new THREE.Color('#5b92cc') },
+      uHorizonColor: { value: new THREE.Color('#dcebf7') },
       uSunDir: { value: new THREE.Vector3(0.5, 0.4, 0.5).normalize() },
-      uSunColor: { value: new THREE.Color('#ffe8cf') },
+      uSunColor: { value: new THREE.Color('#fffaf0') },
     },
     vertexShader: `
       varying vec3 vWorldPos;
@@ -257,10 +257,10 @@ const CAMERA_ORBIT_KEYS = [
 ];
 
 const SKY_PHASES = [
-  { p: 0.0, horizon: '#d2c6b8', zenith: '#6682a3', sun: '#ffe8cf', sunInt: 2.05, hemiSky: '#cad6e5', hemiInt: 0.75 },
-  { p: 0.25, horizon: '#c8d8e6', zenith: '#5a86b8', sun: '#fff4e4', sunInt: 2.45, hemiSky: '#dce8f4', hemiInt: 0.84 },
-  { p: 0.65, horizon: '#d6d1c6', zenith: '#52749e', sun: '#fff8ed', sunInt: 2.65, hemiSky: '#dce4ef', hemiInt: 0.88 },
-  { p: 1.0, horizon: '#d9a476', zenith: '#465d82', sun: '#ffba75', sunInt: 2.85, hemiSky: '#ffd6b0', hemiInt: 0.95 },
+  { p: 0.0, horizon: '#dcebf7', zenith: '#5b92cc', sun: '#fffaf0', sunInt: 2.15, hemiSky: '#e3f0fb', hemiInt: 0.85 },
+  { p: 0.25, horizon: '#d6e8f6', zenith: '#4f89c9', sun: '#fffdf7', sunInt: 2.35, hemiSky: '#e8f3fc', hemiInt: 0.9 },
+  { p: 0.65, horizon: '#d9eaf7', zenith: '#4982c2', sun: '#ffffff', sunInt: 2.45, hemiSky: '#eaf4fd', hemiInt: 0.92 },
+  { p: 1.0, horizon: '#e1effa', zenith: '#4a85c5', sun: '#fff9ed', sunInt: 2.5, hemiSky: '#edf6fd', hemiInt: 0.95 },
 ];
 
 const _orbitOut = { pos: new THREE.Vector3(), look: new THREE.Vector3() };
@@ -368,9 +368,9 @@ const BuildingScene = React.memo(function BuildingScene({
     const isMobileViewport = window.innerWidth < 900;
 
     const scene = new THREE.Scene();
-    const fog = new THREE.Fog(0xd2c6b8, 70, 210);
+    const fog = new THREE.Fog(0xdcebf7, 70, 210);
     scene.fog = fog;
-    scene.background = new THREE.Color(0xd2c6b8);
+    scene.background = new THREE.Color(0xdcebf7);
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
@@ -386,11 +386,11 @@ const BuildingScene = React.memo(function BuildingScene({
     const camera = new THREE.PerspectiveCamera(getResponsiveFov(initialAspect), initialAspect, 0.2, 320);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobileViewport,
+      antialias: true,
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isMobileViewport ? 1 : Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = !isMobileViewport;
     if (!isMobileViewport) {
       renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -414,10 +414,10 @@ const BuildingScene = React.memo(function BuildingScene({
     const skyDome = new THREE.Mesh(new THREE.SphereGeometry(185, 24, 18), skyMat);
     scene.add(skyDome);
 
-    const hemiLight = new THREE.HemisphereLight(0xcad6e5, 0x7c674c, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xe3f0fb, 0x7c674c, 0.85);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xffe8cf, 2.25);
+    const sunLight = new THREE.DirectionalLight(0xfffaf0, 2.25);
     sunLight.castShadow = !isMobileViewport;
     if (!isMobileViewport) {
       sunLight.shadow.mapSize.width = 1536;
@@ -1954,8 +1954,8 @@ const BuildingScene = React.memo(function BuildingScene({
       sunLight.color.copy(sky.sun);
       sunLight.intensity = sky.sunInt;
 
-      const az = THREE.MathUtils.lerp(0.32, 2.32, p);
-      const el = THREE.MathUtils.lerp(52, 13.5, p);
+      const az = THREE.MathUtils.lerp(0.45, 1.45, p);
+      const el = THREE.MathUtils.lerp(36, 48, p);
       const sunDist = 64;
       sunLight.position.set(Math.cos(az) * sunDist, el, Math.sin(az) * sunDist);
       skyMat.uniforms.uSunDir.value.copy(sunLight.position).normalize();
@@ -2136,7 +2136,7 @@ const BuildingScene = React.memo(function BuildingScene({
       const tanHalfV = Math.tan(THREE.MathUtils.degToRad((camera.fov || 42) * 0.5));
       const portraitRadiusScale =
         curAspect < 1.0
-          ? THREE.MathUtils.clamp(0.48 / Math.max(0.18, tanHalfV * curAspect), 1.0, 2.05)
+          ? THREE.MathUtils.clamp(0.48 / Math.max(0.18, tanHalfV * curAspect), 1.0, 1.35)
           : 1.0;
       const rigPosScaled = relVec.copy(rig.pos).sub(targetLook).multiplyScalar(portraitRadiusScale);
 
