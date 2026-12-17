@@ -17,7 +17,7 @@ const IMAGE_MAP = {
 
 export default function ServicesSection() {
   const sectionRef = useRef(null);
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   useRevealBatch(sectionRef, '.service-reveal', 100);
 
