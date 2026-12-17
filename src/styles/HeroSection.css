@@ -5,7 +5,7 @@
    DESKTOP / LAPTOP / TABLET / MOBILE
 ========================================================= */
 
-/* ---------- MAIN SECTION ---------- */
+/* MAIN SECTION */
 
 .hero-section {
   position: relative;
@@ -22,10 +22,7 @@
   flex-direction: column;
 }
 
-/* ---------- CURSOR FIX ---------- */
-
-/* Keep native cursor visible.
-   Avoid cursor:none when custom cursor is unavailable. */
+/* CURSOR FIX */
 
 @media (hover: hover) and (pointer: fine) {
   .hero-section,
@@ -40,7 +37,7 @@
   }
 }
 
-/* ---------- BACKGROUND ---------- */
+/* BACKGROUND */
 
 .hero-bg-wrap,
 .hero-bg-wrap.photo-vignette {
@@ -69,7 +66,7 @@
   will-change: transform;
 }
 
-/* ---------- LEFT OVERLAY ---------- */
+/* LEFT OVERLAY */
 
 .hero-scrim-left {
   position: absolute;
@@ -84,7 +81,7 @@
   );
 }
 
-/* ---------- BOTTOM OVERLAY ---------- */
+/* BOTTOM OVERLAY */
 
 .hero-scrim-bottom {
   position: absolute;
@@ -102,13 +99,10 @@
   );
 }
 
-/* =========================================================
-   STAGGERED ENTRANCE ANIMATION
-========================================================= */
+/* REVEAL ANIMATION */
 
 .hero-reveal-item {
   opacity: 0;
-
   transform: translate3d(0, 20px, 0);
 
   transition:
@@ -123,9 +117,7 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* =========================================================
-   HERO CONTENT
-========================================================= */
+/* HERO CONTENT */
 
 .hero-content {
   position: relative;
@@ -138,7 +130,7 @@
   padding-bottom: 1.25rem;
 }
 
-/* ---------- EYEBROW ---------- */
+/* EYEBROW */
 
 .hero-eyebrow {
   display: inline-flex;
@@ -187,9 +179,7 @@
   transform: scaleX(1);
 }
 
-/* =========================================================
-   HERO TITLE
-========================================================= */
+/* HERO TITLE */
 
 .hero-title {
   font-size: clamp(2.45rem, 6.4vw, 5.65rem);
@@ -239,9 +229,7 @@
   transform: scaleX(1);
 }
 
-/* =========================================================
-   DESCRIPTION
-========================================================= */
+/* DESCRIPTION */
 
 .hero-subcopy {
   max-width: 540px;
@@ -255,9 +243,7 @@
   margin-bottom: 1.5rem;
 }
 
-/* =========================================================
-   ACTION BUTTONS
-========================================================= */
+/* ACTION BUTTONS */
 
 .hero-actions {
   display: flex;
@@ -284,6 +270,7 @@
 
 /* =========================================================
    BOTTOM BAR
+   BORDER STAYS FIXED
 ========================================================= */
 
 .hero-bottom-bar {
@@ -294,6 +281,8 @@
 }
 
 .hero-bottom-inner {
+  position: relative;
+
   border-top: 1px solid rgba(220, 179, 74, 0.28);
 
   padding-top: 0.85rem;
@@ -307,7 +296,8 @@
 }
 
 /* =========================================================
-   LOCATION & SERVICES MARQUEE
+   LOCATION MARQUEE
+   ONLY TEXT MOVES
 ========================================================= */
 
 .hero-zones-marquee {
@@ -329,7 +319,7 @@
   font: inherit;
   text-align: left;
 
-  overflow: visible;
+  overflow: hidden;
   cursor: pointer;
 
   -webkit-tap-highlight-color: transparent;
@@ -339,8 +329,10 @@
   display: flex;
   align-items: center;
 
-  width: auto;
+  width: max-content;
 }
+
+/* TEXT */
 
 .hero-zones-content {
   display: inline-flex;
@@ -360,7 +352,7 @@
   color: var(--gold-muted);
 }
 
-/* Desktop static text */
+/* DESKTOP: SHOW ONLY ONE STATIC TEXT */
 
 .hero-zones-content:nth-child(2) {
   display: none;
@@ -368,6 +360,7 @@
 
 /* =========================================================
    SCROLL CUE
+   DESKTOP ONLY
 ========================================================= */
 
 .hero-scroll-cue {
@@ -385,7 +378,7 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .hero-scroll-cue {
     display: inline-flex;
   }
@@ -397,7 +390,7 @@
 
 @media (max-width: 767px) {
 
-  /* Background */
+  /* BACKGROUND */
 
   .hero-bg-img {
     background-position: 58% 45%;
@@ -412,7 +405,7 @@
     );
   }
 
-  /* Main content */
+  /* MAIN CONTENT */
 
   .hero-content {
     min-width: 0;
@@ -422,7 +415,7 @@
     padding-bottom: 1.5rem;
   }
 
-  /* Eyebrow */
+  /* EYEBROW */
 
   .hero-eyebrow {
     gap: 0.42rem;
@@ -438,7 +431,7 @@
     display: none;
   }
 
-  /* Title */
+  /* TITLE */
 
   .hero-title {
     font-size: clamp(1.95rem, 8.6vw, 3rem);
@@ -459,7 +452,7 @@
     margin-bottom: 1rem;
   }
 
-  /* Description */
+  /* DESCRIPTION */
 
   .hero-subcopy {
     font-size: 0.92rem;
@@ -469,7 +462,7 @@
     margin-bottom: 1.25rem;
   }
 
-  /* Buttons */
+  /* BUTTONS */
 
   .hero-actions {
     flex-wrap: wrap;
@@ -493,7 +486,7 @@
     white-space: nowrap;
   }
 
-  /* Bottom bar */
+  /* BOTTOM BAR */
 
   .hero-bottom-bar {
     padding-bottom: 0.95rem;
@@ -507,9 +500,12 @@
     justify-content: flex-start;
 
     gap: 0.75rem;
+
+    /* Border stays fixed */
+    border-top: 1px solid rgba(220, 179, 74, 0.28);
   }
 
-  /* Moving marquee */
+  /* MOVING TEXT ONLY */
 
   .hero-zones-marquee {
     display: block;
@@ -550,23 +546,26 @@
     letter-spacing: 0.015em;
   }
 
+  /* SHOW DUPLICATE ON MOBILE FOR SEAMLESS LOOP */
+
+  .hero-zones-content:nth-child(2) {
+    display: inline-flex;
+  }
+
   .hero-zones-content > span {
     margin: 0 0.5rem;
   }
 
-  /* Pause on tap */
+  /* PAUSE ON TAP */
 
   .hero-zones-marquee.is-paused .hero-zones-track {
     animation-play-state: paused;
   }
 
-  /* Scroll cue */
+  /* HIDE SCROLL TO BUILD ON MOBILE */
 
   .hero-scroll-cue {
-    display: inline-flex;
-    align-self: flex-end;
-
-    font-size: 0.64rem;
+    display: none !important;
   }
 }
 
@@ -649,9 +648,7 @@
   .hero-eyebrow-line,
   .hero-accent-bar {
     opacity: 1;
-
     transform: none;
-
     transition: none;
   }
 

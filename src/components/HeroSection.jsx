@@ -110,7 +110,7 @@ export default function HeroSection() {
     };
   }, []);
 
-  // PAUSE / RESUME LOCATION MARQUEE
+  // PAUSE / RESUME MARQUEE
   const toggleZones = () => {
     setZonesPaused((prev) => !prev);
   };
@@ -206,7 +206,6 @@ export default function HeroSection() {
             className="hero-explore-link link-draw"
           >
             <span>EXPLORE PROJECTS</span>
-
             <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
@@ -219,7 +218,7 @@ export default function HeroSection() {
       >
         <div className="container-editorial hero-bottom-inner">
 
-          {/* LOCATION AND SERVICES MARQUEE */}
+          {/* FIXED TOP BORDER + MOVING TEXT */}
           <button
             type="button"
             className={`hero-zones-marquee ${zonesPaused ? 'is-paused' : ''}`}
@@ -233,6 +232,7 @@ export default function HeroSection() {
           >
             <span className="hero-zones-track">
 
+              {/* FIRST TEXT */}
               <span className="hero-zones-content">
                 Velachery <span>/</span>
                 Madipakkam <span>/</span>
@@ -246,7 +246,7 @@ export default function HeroSection() {
                 Rent &amp; Sale Bookings
               </span>
 
-              {/* DUPLICATE FOR SEAMLESS LOOP */}
+              {/* DUPLICATE FOR SMOOTH LOOP */}
               <span
                 className="hero-zones-content"
                 aria-hidden="true"
@@ -266,17 +266,14 @@ export default function HeroSection() {
             </span>
           </button>
 
-          {/* SCROLL CUE */}
+          {/* DESKTOP SCROLL CUE */}
           <a
             href="#about"
             className="hero-scroll-cue"
           >
             <span>SCROLL TO BUILD</span>
 
-            <span
-              className="scroll-line-track"
-              aria-hidden="true"
-            >
+            <span className="scroll-line-track" aria-hidden="true">
               <span className="scroll-line-runner" />
             </span>
           </a>
