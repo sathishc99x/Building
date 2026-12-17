@@ -1,5 +1,4 @@
-﻿
-/* =========================================================
+﻿/* =========================================================
    SAPTHASHREE CONSTRUCTION
    HERO SECTION
    DESKTOP / LAPTOP / TABLET / MOBILE
@@ -27,13 +26,9 @@
 @media (hover: hover) and (pointer: fine) {
   .hero-section,
   .hero-section a,
-  .hero-section button {
-    cursor: auto;
-  }
-
-  .hero-section a,
-  .hero-section button {
-    cursor: pointer;
+  .hero-section button,
+  .hero-zones-marquee {
+    cursor: none;
   }
 }
 
@@ -320,7 +315,7 @@
   text-align: left;
 
   overflow: hidden;
-  cursor: pointer;
+  cursor: none;
 
   -webkit-tap-highlight-color: transparent;
 }
