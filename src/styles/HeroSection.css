@@ -298,8 +298,9 @@
 .hero-zones-marquee {
   display: block;
 
+  flex: 1 1 0%;
   width: auto;
-  max-width: 75%;
+  max-width: 100%;
   min-width: 0;
 
   padding: 0;
@@ -324,7 +325,7 @@
   display: flex;
   align-items: center;
 
-  width: max-content;
+  width: 100%;
 }
 
 /* TEXT */
@@ -332,10 +333,12 @@
 .hero-zones-content {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
 
-  flex-shrink: 0;
+  flex-shrink: 1;
 
-  white-space: nowrap;
+  white-space: normal;
 
   font-size: 0.75rem;
   letter-spacing: 0.02em;
@@ -532,6 +535,8 @@
   .hero-zones-content {
     display: inline-flex;
     align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
 
     flex-shrink: 0;
 
